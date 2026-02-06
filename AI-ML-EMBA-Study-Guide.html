@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI & Machine Learning — EMBA Study Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #4ebb8a; --blue: #4a9ebb; --orange: #bb8a4a; --purple: #7c5cbf;
+    --red: #e85d75; --cream: #e8dcc8; --muted: #a89e8e; --bg: #0e0e18;
+    --card: #13131f; --dark: #1a1a2e;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--cream); min-height: 100vh; }
+  .header { background: linear-gradient(135deg, #0e0e18, #1a1a2e, #2d1b4e); padding: 32px 24px 24px; text-align: center; border-bottom: 1px solid #2a2a3e; }
+  .header .tag { font-size: 0.78rem; letter-spacing: 4px; color: var(--purple); text-transform: uppercase; margin-bottom: 6px; }
+  .header h1 { font-family: 'Playfair Display', serif; font-size: 2.1rem; font-weight: 900; background: linear-gradient(135deg, var(--cream), var(--orange)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .header p { color: var(--muted); margin-top: 6px; font-size: 0.9rem; }
+
+  /* NAV */
+  .nav { display: flex; gap: 2px; padding: 10px 6px 0; overflow-x: auto; background: var(--bg); }
+  .nav button { flex-shrink: 0; background: transparent; border: 1px solid transparent; border-bottom: 2px solid transparent; border-radius: 8px 8px 0 0; padding: 7px 10px; color: #555; cursor: pointer; font-size: 0.78rem; font-weight: 500; transition: all 0.3s; white-space: nowrap; font-family: 'DM Sans', sans-serif; }
+  .nav button.active { background: var(--dark); color: var(--purple); border-color: var(--purple); border-bottom-color: var(--purple); font-weight: 700; }
+  .nav button.active.tree-tab { color: var(--green); border-color: var(--green); border-bottom-color: var(--green); }
+
+  /* CONTENT */
+  .content { max-width: 800px; margin: 0 auto; padding: 22px 14px 50px; }
+  .section { display: none; }
+  .section.active { display: block; }
+  h2 { font-family: 'Playfair Display', serif; font-size: 1.9rem; color: var(--cream); margin-bottom: 8px; }
+  .sub { color: var(--muted); margin-bottom: 24px; line-height: 1.6; font-size: 1.02rem; }
+  .card { background: var(--card); border-radius: 14px; padding: 24px; margin-bottom: 20px; }
+  .dark-box { background: var(--dark); border: 1px solid #2a2a3e; border-radius: 10px; padding: 14px; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .grid-auto { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; }
+  .accent { font-weight: 700; }
+
+  /* LAYERS */
+  .layer { border-radius: 14px; padding: 14px 22px; cursor: pointer; transition: all 0.3s; border-width: 2px; border-style: solid; }
+  .layer:hover { transform: scale(1.01); }
+  .layer .details { max-height: 0; overflow: hidden; transition: max-height 0.4s; color: #ccc; font-size: 0.92rem; line-height: 1.6; }
+  .layer:hover .details { max-height: 200px; margin-top: 6px; }
+  .layer-title { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; }
+
+  /* TAB BUTTONS */
+  .tab-row { display: flex; gap: 8px; margin-bottom: 20px; }
+  .tab-btn { flex: 1; background: var(--dark); border: 2px solid #333; border-radius: 10px; padding: 10px 8px; color: #888; cursor: pointer; font-weight: 400; font-size: 0.85rem; font-family: 'DM Sans', sans-serif; transition: all 0.3s; }
+  .tab-btn.active { font-weight: 700; }
+  .tab-icon { font-size: 1.5rem; margin-bottom: 4px; }
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  /* MINI CARDS */
+  .mini-card { background: var(--dark); border: 1px solid #2a2a3e; border-radius: 10px; padding: 14px; }
+  .mini-card .term { font-weight: 700; font-size: 0.88rem; margin-bottom: 4px; }
+  .mini-card .def { color: var(--muted); font-size: 0.82rem; line-height: 1.5; }
+
+  /* TABLE */
+  table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+  th { background: var(--dark); color: var(--cream); padding: 11px 10px; text-align: left; border-bottom: 2px solid #333; font-size: 0.82rem; }
+  td { padding: 11px 10px; border-bottom: 1px solid #2a2a3e; }
+
+  /* SLIDER */
+  input[type=range] { width: 80%; accent-color: var(--orange); }
+
+  /* FLOW ROW */
+  .flow-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+  .flow-chip { border-radius: 8px; padding: 6px 10px; font-weight: 700; font-size: 0.82rem; border-width: 2px; border-style: solid; }
+  .flow-arrow { color: #555; }
+  .flow-leaf { border-radius: 18px; padding: 8px 14px; font-weight: 700; font-size: 0.88rem; border-width: 2px; border-style: solid; }
+
+  /* STEP NUMBERED */
+  .step-num { background: var(--purple); color: #fff; border-radius: 50%; width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; font-size: 0.78rem; font-weight: 700; flex-shrink: 0; }
+
+  /* PURPLE BOX */
+  .purple-box { background: #2d1b4e; border: 1px solid var(--purple); border-radius: 12px; padding: 18px; }
+
+  /* SPLIT BAR */
+  .split-bar { display: flex; gap: 8px; }
+  .split-bar .train { flex: 7; background: #1b3a4e; border: 1px solid var(--blue); border-radius: 8px; padding: 12px; text-align: center; }
+  .split-bar .test { flex: 3; background: #4e3a1b; border: 1px solid var(--orange); border-radius: 8px; padding: 12px; text-align: center; }
+
+  /* ANIMATIONS */
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+  .section.active { animation: fadeIn 0.3s ease; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="tag">EMBA Study Guide</div>
+  <h1>AI & Machine Learning</h1>
+  <p>Visual breakdown — no jargon, all clarity</p>
+</div>
+
+<!-- NAV -->
+<div class="nav" id="nav"></div>
+
+<!-- CONTENT -->
+<div class="content" id="content"></div>
+
+<script>
+/* ═══════ NAV DATA ═══════ */
+const SECTIONS = [
+  { key: 'big-picture', label: 'Big Picture', tree: false },
+  { key: 'how-it-learns', label: 'How It Learns', tree: false },
+  { key: 'pred-vs-gen', label: 'Pred. vs Gen.', tree: false },
+  { key: 'tree-deep-dive', label: '🌳 Tree Deep Dive', tree: true },
+  { key: 'tree-induction', label: '🔨 Induction', tree: true },
+  { key: 'entropy', label: '📊 Entropy', tree: true },
+  { key: 'overfitting', label: '⚠️ Overfitting', tree: true },
+  { key: 'model-types', label: 'Other Models', tree: false },
+  { key: 'evaluation', label: 'Evaluation', tree: false },
+];
+
+let activeSection = 'big-picture';
+
+function switchSection(key) {
+  activeSection = key;
+  renderNav();
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  const el = document.getElementById('sec-' + key);
+  if (el) el.classList.add('active');
+}
+
+function renderNav() {
+  const nav = document.getElementById('nav');
+  const isTree = SECTIONS.find(s => s.key === activeSection)?.tree;
+  nav.innerHTML = SECTIONS.map(s => {
+    const isActive = activeSection === s.key;
+    const cls = isActive ? ('active' + (s.tree && isTree ? ' tree-tab' : '')) : '';
+    return `<button class="${cls}" onclick="switchSection('${s.key}')">${s.label}</button>`;
+  }).join('');
+}
+
+/* ═══════ SECTION BUILDERS ═══════ */
+
+function buildBigPicture() {
+  const layers = [
+    { label: 'Artificial Intelligence', bc: 'var(--purple)', desc: 'Any system mimicking human thinking/reasoning.', ex: 'Self-driving cars, Siri, chess' },
+    { label: 'Machine Learning', bc: 'var(--blue)', desc: 'Computers learn patterns from data instead of being programmed.', ex: 'Spam filters, Netflix, fraud detection' },
+    { label: 'Deep Learning', bc: 'var(--green)', desc: 'Neural networks with many layers — images, text, audio.', ex: 'Face recognition, voice assistants' },
+    { label: 'Generative AI', bc: 'var(--orange)', desc: 'Creates NEW content — text, images, code, music.', ex: 'ChatGPT, Claude, DALL-E' },
+  ];
+  const widths = ['100%','78%','56%','34%'];
+  return `
+    <h2>How AI, ML, Deep Learning & GenAI Relate</h2>
+    <p class="sub">Think of <strong style="color:var(--cream)">nesting dolls</strong>. Each is a more specialized version. Hover to explore.</p>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:12px;margin-bottom:28px">
+      ${layers.map((l,i) => `
+        <div class="layer" style="width:${widths[i]};background:var(--dark);border-color:${l.bc}">
+          <div class="layer-title" style="color:${l.bc}">${l.label}</div>
+          <div class="details">${l.desc}<br><span style="color:${l.bc};font-style:italic">Ex: ${l.ex}</span></div>
+        </div>
+      `).join('')}
+    </div>
+    <div style="background:var(--dark);border:1px solid #333;border-radius:12px;padding:20px">
+      <div style="font-family:'Playfair Display',serif;color:var(--cream);margin-bottom:6px">🍕 Pizza Analogy</div>
+      <p style="color:var(--muted);line-height:1.7"><strong style="color:var(--purple)">AI</strong> = food. <strong style="color:var(--blue)">ML</strong> = Italian food. <strong style="color:var(--green)">DL</strong> = pizza. <strong style="color:var(--orange)">GenAI</strong> = a pizza chef who invents new recipes.</p>
+    </div>`;
+}
+
+function buildHowItLearns() {
+  const titles = ['Step 1: Gather Historical Data', 'Step 2: Algorithm Finds Patterns', 'Step 3: Predict on New Data'];
+  const icons = ['📊','🔍','🎯'];
+  const descs = [
+    'Start with "training data" — historical records with known outcomes. Columns = predictors (income, age) + outcome (churned?).',
+    'The ML algorithm finds relationships between predictors and outcome. The result is a "model" — discovered patterns like rules or equations.',
+    'Take a new customer (unknown outcome), run through the model. It matches characteristics to patterns → outputs a prediction.',
+  ];
+  const visuals = [
+    `<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:4px;font-size:0.8rem;max-width:420px;margin:0 auto 16px">
+      <div style="background:#2a2a3e;padding:8px;border-radius:6px;font-weight:700;color:var(--blue)">Name</div>
+      <div style="background:#2a2a3e;padding:8px;border-radius:6px;font-weight:700;color:var(--blue)">Income</div>
+      <div style="background:#2a2a3e;padding:8px;border-radius:6px;font-weight:700;color:var(--blue)">Age</div>
+      <div style="background:#2a2a3e;padding:8px;border-radius:6px;font-weight:700;color:var(--orange)">Churned?</div>
+      <div style="background:var(--dark);padding:8px;border-radius:4px;color:#ccc">Mike</div><div style="background:var(--dark);padding:8px;border-radius:4px;color:#ccc">$128K</div><div style="background:var(--dark);padding:8px;border-radius:4px;color:#ccc">30</div><div style="background:#3e1b1b;padding:8px;border-radius:4px;color:#ff7b7b">Yes</div>
+      <div style="background:var(--dark);padding:8px;border-radius:4px;color:#ccc">Bill</div><div style="background:var(--dark);padding:8px;border-radius:4px;color:#ccc">$60K</div><div style="background:var(--dark);padding:8px;border-radius:4px;color:#ccc">55</div><div style="background:#1b3e1b;padding:8px;border-radius:4px;color:#7bff7b">No</div>
+    </div>`,
+    `<div style="display:flex;align-items:center;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:16px">
+      <div style="background:rgba(74,158,187,0.08);border:2px solid var(--blue);border-radius:12px;padding:14px 18px;color:var(--blue);font-weight:700">Training Data</div>
+      <span style="color:#666;font-size:1.5rem">→</span>
+      <div style="background:rgba(124,92,191,0.08);border:2px dashed var(--purple);border-radius:12px;padding:14px 18px;color:var(--purple);font-weight:700">ML Algorithm</div>
+      <span style="color:#666;font-size:1.5rem">→</span>
+      <div style="background:rgba(78,187,138,0.08);border:2px solid var(--green);border-radius:12px;padding:14px 18px;color:var(--green);font-weight:700">Model (Patterns)</div>
+    </div>`,
+    `<div style="display:flex;align-items:center;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:16px">
+      <div style="background:rgba(187,138,74,0.08);border:2px solid var(--orange);border-radius:12px;padding:14px 18px;color:var(--orange);font-weight:700">New Customer</div>
+      <span style="color:#666;font-size:1.5rem">→</span>
+      <div style="background:rgba(78,187,138,0.08);border:2px solid var(--green);border-radius:12px;padding:14px 18px;color:var(--green);font-weight:700">Trained Model</div>
+      <span style="color:#666;font-size:1.5rem">→</span>
+      <div style="background:rgba(232,93,117,0.08);border:2px solid var(--red);border-radius:12px;padding:14px 18px;color:var(--red);font-weight:700">80% churn risk</div>
+    </div>`,
+  ];
+
+  return `
+    <h2>How Machine Learning Actually "Learns"</h2>
+    <p class="sub">Two phases: <strong style="color:var(--blue)">learn patterns</strong> from data → <strong style="color:var(--green)">use them</strong> to predict.</p>
+    <div class="tab-row">${titles.map((t,i) => `<button class="tab-btn ${i===0?'active':''}" style="${i===0?'border-color:var(--purple);color:var(--purple)':''}" onclick="switchTab(this,'learn',${i})"><div class="tab-icon">${icons[i]}</div>${t}</button>`).join('')}</div>
+    ${titles.map((t,i) => `<div class="tab-content ${i===0?'active':''}" data-group="learn" data-idx="${i}">
+      <div class="card" style="border:1px solid rgba(124,92,191,0.27)">${visuals[i]}<p style="color:var(--muted);line-height:1.7;font-size:0.92rem">${descs[i]}</p></div>
+    </div>`).join('')}
+    <div class="grid-2">
+      ${[['Training Data','Historical data with known outcomes'],['Predictors','Input characteristics (income, age)'],['Outcome','What we want to predict'],['Model','Discovered patterns — output of learning']].map(([t,d])=>`<div class="mini-card"><div class="term" style="color:var(--orange)">${t}</div><div class="def">${d}</div></div>`).join('')}
+    </div>`;
+}
+
+function buildPredVsGen() {
+  const pred = [['Goal','Estimate a specific outcome — probability, number, category'],['Question','"Will this customer churn?" "What will sales be?"'],['Output','82% fraud chance, $1.2M forecast, category = spam'],['Strengths','Calibrated accuracy, statistical guarantees'],['Limitations','Needs structured labeled data; can\'t create content'],['Examples','Fraud detection, diagnosis, credit scoring, your Weka work!'],['Analogy','Like a doctor diagnosing from symptoms']];
+  const gen = [['Goal','Create new content — text, images, code, music'],['Question','"Write an email." "Generate a product image."'],['Output','A paragraph, an image, a code snippet'],['Strengths','Incredible fluency, versatility, reasoning'],['Limitations','Can hallucinate; not optimized for precise numbers'],['Examples','ChatGPT, Claude, DALL-E, Midjourney'],['Analogy','Like a creative writer producing something new']];
+  const makeRows = (rows, c) => rows.map(([l,v])=>`<div style="display:flex;gap:16px;padding:11px 0;border-bottom:1px solid #2a2a3e"><div style="width:130px;flex-shrink:0;color:${c};font-weight:700;font-size:0.88rem">${l}</div><div style="color:#ccc;font-size:0.92rem;line-height:1.6">${v}</div></div>`).join('');
+
+  return `
+    <h2>Predictive AI vs. Generative AI</h2>
+    <p class="sub">The <strong style="color:var(--cream)">two major branches</strong> — fundamentally different purposes.</p>
+    <div class="tab-row">
+      <button class="tab-btn active" style="border-color:var(--blue);color:var(--blue);font-weight:700" onclick="switchTab(this,'pvg',0)">🎯 Predictive</button>
+      <button class="tab-btn" onclick="switchTab(this,'pvg',1)">✨ Generative</button>
+    </div>
+    <div class="tab-content active" data-group="pvg" data-idx="0"><div class="card" style="border:1px solid rgba(74,158,187,0.27)">${makeRows(pred,'var(--blue)')}</div></div>
+    <div class="tab-content" data-group="pvg" data-idx="1"><div class="card" style="border:1px solid rgba(187,138,74,0.27)">${makeRows(gen,'var(--orange)')}</div></div>`;
+}
+
+function buildTreeDeepDive() {
+  const treeSVG = `<svg viewBox="0 0 580 320" style="width:100%;max-width:580;display:block;margin:0 auto">
+    <rect x="210" y="8" width="160" height="42" rx="8" fill="#1b4e3a" stroke="#4ebb8a" stroke-width="2.5"/><text x="290" y="26" text-anchor="middle" fill="#4ebb8a" font-size="12" font-weight="bold">Employed?</text><text x="290" y="40" text-anchor="middle" fill="#a89e8e" font-size="9">ROOT NODE</text>
+    <line x1="250" y1="50" x2="110" y2="100" stroke="#888" stroke-width="2"/><text x="165" y="72" fill="#ff7b7b" font-size="11" font-weight="bold">No</text>
+    <rect x="30" y="100" width="160" height="42" rx="21" fill="#1b3e1b" stroke="#7bff7b" stroke-width="2"/><text x="110" y="118" text-anchor="middle" fill="#7bff7b" font-size="11" font-weight="bold">Not Switch ✓</text><text x="110" y="134" text-anchor="middle" fill="#a89e8e" font-size="8">LEAF (0/10 switched)</text>
+    <line x1="330" y1="50" x2="440" y2="100" stroke="#888" stroke-width="2"/><text x="395" y="72" fill="#7bff7b" font-size="11" font-weight="bold">Yes</text>
+    <rect x="360" y="100" width="160" height="42" rx="8" fill="#1b3a4e" stroke="#4a9ebb" stroke-width="2"/><text x="440" y="118" text-anchor="middle" fill="#4a9ebb" font-size="12" font-weight="bold">Monthly Pay?</text><text x="440" y="134" text-anchor="middle" fill="#a89e8e" font-size="8">INTERNAL NODE</text>
+    <line x1="400" y1="142" x2="280" y2="190" stroke="#888" stroke-width="2"/><text x="325" y="168" fill="#a89e8e" font-size="10">&lt;$50</text>
+    <rect x="200" y="190" width="160" height="38" rx="19" fill="#1b3e1b" stroke="#7bff7b" stroke-width="2"/><text x="280" y="213" text-anchor="middle" fill="#7bff7b" font-size="10" font-weight="bold">Not Switch ✓</text>
+    <line x1="480" y1="142" x2="490" y2="190" stroke="#888" stroke-width="2"/><text x="495" y="168" fill="#a89e8e" font-size="10">≥$50</text>
+    <rect x="410" y="190" width="160" height="42" rx="8" fill="#4e3a1b" stroke="#bb8a4a" stroke-width="2"/><text x="490" y="210" text-anchor="middle" fill="#bb8a4a" font-size="12" font-weight="bold">Age?</text><text x="490" y="224" text-anchor="middle" fill="#a89e8e" font-size="8">INTERNAL NODE</text>
+    <line x1="450" y1="232" x2="390" y2="275" stroke="#888" stroke-width="2"/><text x="408" y="256" fill="#a89e8e" font-size="10">&lt;45</text>
+    <rect x="310" y="275" width="160" height="34" rx="17" fill="#1b3e1b" stroke="#7bff7b" stroke-width="2"/><text x="390" y="296" text-anchor="middle" fill="#7bff7b" font-size="10" font-weight="bold">Not Switch ✓</text>
+    <line x1="530" y1="232" x2="530" y2="275" stroke="#888" stroke-width="2"/><text x="542" y="256" fill="#a89e8e" font-size="10">≥45</text>
+    <rect x="480" y="275" width="100" height="34" rx="17" fill="#3e1b1b" stroke="#ff7b7b" stroke-width="2"/><text x="530" y="296" text-anchor="middle" fill="#ff7b7b" font-size="10" font-weight="bold">Switch ⚠️</text>
+  </svg>`;
+
+  const terms = [['🔝','Root Node','First split — best separator','var(--green)'],['🔀','Internal Node','Tests another attribute','var(--blue)'],['🍃','Leaf Node','Final prediction + probability','var(--orange)'],['↗️','Branch','Path = answer (Yes/No)','var(--muted)'],['🌿','Subtree','Sub-population patterns','var(--purple)'],['📋','Path = Rule','Each path IS a business rule','var(--red)']];
+
+  const examples = {
+    mark: {name:'Mark',det:'Age 40, Employed, Pay $60',steps:[['Employed?','Yes →','var(--green)'],['Pay?','$60 ≥$50 →','var(--blue)'],['Age?','40 <45 →','var(--orange)']],leaf:'Not Switch ✓',lc:'#7bff7b',lbg:'#1b3e1b',prob:'P(Switch)=0.25',rule:'IF Employed AND Pay≥$50 AND Age<45 → Stay'},
+    sarah: {name:'Sarah',det:'Age 52, Employed, Pay $80',steps:[['Employed?','Yes →','var(--green)'],['Pay?','$80 ≥$50 →','var(--blue)'],['Age?','52 ≥45 →','var(--orange)']],leaf:'Switch ⚠️',lc:'#ff7b7b',lbg:'#3e1b1b',prob:'P(Switch)=0.80',rule:'IF Employed AND Pay≥$50 AND Age≥45 → Switch'},
+    tom: {name:'Tom',det:'Age 35, NOT Employed',steps:[['Employed?','No →','var(--green)']],leaf:'Not Switch ✓',lc:'#7bff7b',lbg:'#1b3e1b',prob:'P(Switch)=0.00',rule:'IF NOT Employed → Stay'},
+  };
+
+  // Store examples globally for the button handler
+  window._treeExamples = examples;
+
+  const renderExample = (key) => {
+    const e = examples[key];
+    return `<div class="flow-row">
+      <div style="background:#2a2a3e;border-radius:8px;padding:7px 12px;color:var(--cream);font-weight:700;font-size:0.82rem">${e.name}</div>
+      ${e.steps.map(([n,a,c])=>`<span class="flow-arrow">→</span><div class="flow-chip" style="background:var(--dark);border-color:${c};color:${c}">${n} <span style="font-weight:400;font-size:0.72rem;color:var(--muted)">${a}</span></div>`).join('')}
+      <span class="flow-arrow">→</span>
+      <div class="flow-leaf" style="background:${e.lbg};border-color:${e.lc};color:${e.lc}">${e.leaf}</div>
+    </div>
+    <div class="grid-2">
+      <div style="background:var(--dark);border-radius:8px;padding:10px"><div style="color:var(--purple);font-weight:700;font-size:0.82rem;margin-bottom:4px">Probability</div><div style="color:#ccc;font-size:0.85rem">${e.prob}</div></div>
+      <div style="background:var(--dark);border-radius:8px;padding:10px"><div style="color:var(--red);font-weight:700;font-size:0.82rem;margin-bottom:4px">Business Rule</div><div style="color:#ccc;font-size:0.8rem;font-family:monospace">${e.rule}</div></div>
+    </div>`;
+  };
+
+  return `
+    <h2>🌳 Classification Trees — Deep Dive</h2>
+    <p class="sub">A <strong style="color:var(--cream)">flowchart-like model</strong> predicting outcomes by asking yes/no questions.</p>
+    <div class="card" style="border:1px solid rgba(78,187,138,0.27)">
+      <div style="font-family:'Playfair Display',serif;color:var(--green);font-size:1.1rem;margin-bottom:14px">Anatomy of a Classification Tree</div>
+      ${treeSVG}
+    </div>
+    <div class="grid-3" style="margin-bottom:24px">
+      ${terms.map(([icon,term,def,color])=>`<div class="mini-card"><div style="font-size:1rem">${icon}</div><div class="term" style="color:${color}">${term}</div><div class="def">${def}</div></div>`).join('')}
+    </div>
+    <div class="card" style="border:1px solid rgba(187,138,74,0.27)">
+      <div style="font-family:'Playfair Display',serif;color:var(--orange);font-size:1.1rem;margin-bottom:14px">🎯 Walk a Customer Through the Tree</div>
+      <div class="tab-row">
+        ${Object.entries(examples).map(([k,v],i)=>`<button class="tab-btn ${i===0?'active':''}" style="${i===0?'border-color:var(--orange);color:var(--orange)':''}" onclick="switchTreeExample('${k}',this)">${v.name}<div style="font-size:0.72rem;font-weight:400;color:var(--muted);margin-top:2px">${v.det}</div></button>`).join('')}
+      </div>
+      <div id="tree-example-output">${renderExample('mark')}</div>
+    </div>`;
+}
+
+function buildTreeInduction() {
+  const titles = ['Start: Mixed Group','Test Every Attribute','Split & Repeat','Stopping Rules'];
+  const explanations = [
+    '30 customers: 14 switched, 16 stayed. Nearly 50/50 — if we guessed now, we\'d be wrong half the time. Goal: find splits that create PURER groups.',
+    'The algorithm evaluates each split by computing "information gain." Employment wins because one group becomes 100% pure (all stayers) while the other is 70% switchers.',
+    'After splitting on Employment, "Not Employed" is pure → leaf (STOP). "Employed" is still mixed → repeat on just that subgroup. Find next best (Monthly Pay), split again.',
+    'Three key stops: (1) Maximum purity — all same class. (2) No information gain — no attribute helps. (3) All attributes exhausted. Without these, the tree overfits.',
+  ];
+  const visuals = [
+    `<div style="text-align:center;margin:16px 0"><svg viewBox="0 0 300 150" style="max-width:300;width:100%"><circle cx="150" cy="75" r="65" fill="none" stroke="#666" stroke-width="2"/><text x="150" y="15" text-anchor="middle" fill="#a89e8e" font-size="10">30 customers (mixed)</text>${Array.from({length:14}).map((_,i)=>`<circle cx="${120+(i%7)*9}" cy="${50+Math.floor(i/7)*18}" r="4" fill="#4ebb8a" opacity="0.85"/>`).join('')}${Array.from({length:16}).map((_,i)=>`<circle cx="${118+(i%8)*9}" cy="${86+Math.floor(i/8)*18}" r="4" fill="#e85d75" opacity="0.85"/>`).join('')}<text x="100" y="145" fill="#4ebb8a" font-size="9">● Switch (14)</text><text x="190" y="145" fill="#e85d75" font-size="9">● Stay (16)</text></svg></div>`,
+    `<div class="grid-2" style="margin:16px 0">${[{a:'By Sector',w:false,l:'High Tech: 80% switch',r:'Oil: 67% stay',q:'Decent'},{a:'By Employed',w:true,l:'Not Employed: 100% stay!',r:'Employed: 70% switch',q:'Winner ✓'}].map(x=>`<div style="background:var(--dark);border:2px solid ${x.w?'var(--green)':'#444'};border-radius:12px;padding:14px"><div style="color:${x.w?'var(--green)':'var(--muted)'};font-weight:700;margin-bottom:8px">${x.a} — <span style="font-size:0.85rem">${x.q}</span></div><div style="color:#ccc;font-size:0.85rem;line-height:1.6">Left: ${x.l}</div><div style="color:#ccc;font-size:0.85rem;line-height:1.6">Right: ${x.r}</div></div>`).join('')}</div>`,
+    `<div style="text-align:center;margin:16px 0"><svg viewBox="0 0 400 170" style="max-width:400;width:100%"><rect x="130" y="5" width="140" height="32" rx="7" fill="#1b4e3a" stroke="#4ebb8a" stroke-width="2.5"/><text x="200" y="25" text-anchor="middle" fill="#4ebb8a" font-size="11" font-weight="bold">Employed?</text><line x1="165" y1="37" x2="80" y2="70" stroke="#7bff7b" stroke-width="2"/><text x="110" y="53" fill="#e85d75" font-size="9">No</text><rect x="10" y="70" width="140" height="30" rx="15" fill="#1b3e1b" stroke="#7bff7b" stroke-width="2"/><text x="80" y="89" text-anchor="middle" fill="#7bff7b" font-size="9" font-weight="bold">PURE: All Stay ✓ STOP</text><line x1="235" y1="37" x2="310" y2="70" stroke="#bb8a4a" stroke-width="2"/><text x="280" y="53" fill="#7bff7b" font-size="9">Yes</text><rect x="240" y="70" width="140" height="30" rx="7" fill="#4e3a1b" stroke="#bb8a4a" stroke-width="2" stroke-dasharray="5,3"/><text x="310" y="89" text-anchor="middle" fill="#bb8a4a" font-size="9" font-weight="bold">Still Mixed → split again</text><line x1="310" y1="100" x2="310" y2="120" stroke="#bb8a4a" stroke-width="2"/><rect x="240" y="120" width="140" height="28" rx="7" fill="#1b3a4e" stroke="#4a9ebb" stroke-width="2"/><text x="310" y="138" text-anchor="middle" fill="#4a9ebb" font-size="9" font-weight="bold">Next best: Pay?</text></svg></div>`,
+    `<div class="grid-3" style="margin:16px 0">${[['✨','Max Purity','All same class → STOP'],['📉','No Info Gain','No attribute helps → STOP'],['🏁','Attrs. Exhausted','All used on path → STOP']].map(([i,l,d])=>`<div style="background:var(--dark);border-radius:10px;padding:14px;text-align:center"><div style="font-size:1.4rem">${i}</div><div style="color:var(--red);font-weight:700;font-size:0.85rem;margin-top:4px">${l}</div><div style="color:var(--muted);font-size:0.78rem;margin-top:4px">${d}</div></div>`).join('')}</div>`,
+  ];
+
+  return `
+    <h2>🔨 How a Tree Is Built (Induction)</h2>
+    <p class="sub">The algorithm: <strong style="color:var(--green)">Recursive Partitioning</strong> — repeatedly dividing data into purer groups.</p>
+    <div class="tab-row">${titles.map((t,i)=>`<button class="tab-btn ${i===0?'active':''}" style="${i===0?'border-color:var(--green);color:var(--green)':''}" onclick="switchTab(this,'induction',${i})">Step ${i+1}</button>`).join('')}</div>
+    ${titles.map((t,i)=>`<div class="tab-content ${i===0?'active':''}" data-group="induction" data-idx="${i}">
+      <div class="card" style="border:1px solid rgba(78,187,138,0.27)">
+        <div style="font-family:'Playfair Display',serif;color:var(--green);font-size:1.1rem;margin-bottom:4px">${t}</div>
+        ${visuals[i]}
+        <div class="dark-box"><p style="color:#ccc;line-height:1.7;font-size:0.9rem">${explanations[i]}</p></div>
+      </div>
+    </div>`).join('')}
+    <div class="purple-box">
+      <div style="font-family:'Playfair Display',serif;color:var(--purple);margin-bottom:10px">The Algorithm in Plain English</div>
+      ${['Look at the group. Try splitting by EVERY possible attribute.','Measure which split creates the PUREST subgroups (highest info gain).','Split on that attribute → child nodes.','REPEAT for each impure child until a stopping rule triggers.'].map((t,i)=>`<div style="display:flex;gap:10px;align-items:flex-start;margin-bottom:6px"><div class="step-num">${i+1}</div><div style="color:#ccc;font-size:0.88rem">${t}</div></div>`).join('')}
+    </div>`;
+}
+
+function buildEntropy() {
+  return `
+    <h2>📊 Entropy, Purity & Information Gain</h2>
+    <p class="sub"><strong style="color:var(--red)">Entropy</strong> measures how mixed a group is. 0 = pure. 1 = max confusion.</p>
+    <div class="grid-3" style="margin-bottom:20px">
+      ${[{d:'🟢🟢🟢🟢🟢',l:'100% Switch',e:'0',v:'PURE ✓',c:'#7bff7b',bg:'#1b3e1b'},{d:'🟢🔴🟢🔴🟢',l:'50/50 Mix',e:'1.0',v:'MAX uncertainty',c:'#ff7b7b',bg:'#3e1b1b'},{d:'🔴🔴🔴🔴🔴',l:'100% Stay',e:'0',v:'PURE ✓',c:'#7bff7b',bg:'#1b3e1b'}].map(x=>`<div style="background:${x.bg};border-radius:10px;padding:14px;text-align:center"><div style="font-size:1.4rem;margin-bottom:4px">${x.d}</div><div style="color:${x.c};font-weight:700;font-size:0.88rem">${x.l}</div><div style="color:var(--muted);font-size:0.82rem;margin-top:4px">Entropy = ${x.e}</div><div style="color:${x.c};font-size:0.78rem;margin-top:2px">${x.v}</div></div>`).join('')}
+    </div>
+
+    <div class="card" style="border:1px solid rgba(187,138,74,0.27)">
+      <div style="font-family:'Playfair Display',serif;color:var(--orange);font-size:1.05rem;margin-bottom:12px">🎛️ Slide to See Entropy Change</div>
+      <div style="text-align:center;margin-bottom:14px">
+        <input type="range" min="0" max="100" value="50" id="entropy-slider" oninput="updateEntropy(this.value)">
+        <div style="display:flex;justify-content:space-between;width:80%;margin:4px auto 0;color:#555;font-size:0.75rem"><span>0% Switch</span><span>50/50</span><span>100% Switch</span></div>
+      </div>
+      <div style="display:flex;justify-content:center;gap:28px">
+        <div style="text-align:center"><div style="color:var(--muted);font-size:0.82rem">% Switchers</div><div id="ent-pct" style="color:var(--cream);font-size:1.6rem;font-weight:700">50%</div></div>
+        <div style="text-align:center"><div style="color:var(--muted);font-size:0.82rem">Entropy</div><div id="ent-val" style="color:#ff7b7b;font-size:1.6rem;font-weight:700">1.000</div></div>
+        <div style="text-align:center"><div style="color:var(--muted);font-size:0.82rem">Verdict</div><div id="ent-verdict" style="color:#ff7b7b;font-size:0.95rem;font-weight:700;margin-top:6px">Very Impure!</div></div>
+      </div>
+      <div style="width:80%;margin:14px auto 0;background:var(--dark);border-radius:8px;height:16px;overflow:hidden">
+        <div id="ent-bar" style="width:100%;height:100%;background:linear-gradient(90deg,#7bff7b,#bb8a4a,#ff7b7b);border-radius:8px;transition:width 0.3s"></div>
+      </div>
+    </div>
+
+    <div class="card" style="border:1px solid rgba(74,158,187,0.27)">
+      <div style="font-family:'Playfair Display',serif;color:var(--blue);font-size:1.05rem;margin-bottom:14px">Information Gain = How Much a Split Helps</div>
+      <div style="display:flex;align-items:center;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:14px">
+        <div style="background:var(--dark);border:2px solid var(--red);border-radius:10px;padding:10px 14px;text-align:center"><div style="color:var(--red);font-weight:700;font-size:0.82rem">Before</div><div style="color:var(--cream);font-size:1.2rem;font-weight:700">0.996</div></div>
+        <span style="color:var(--cream);font-size:1.3rem;font-weight:700">−</span>
+        <div style="background:var(--dark);border:2px solid var(--green);border-radius:10px;padding:10px 14px;text-align:center"><div style="color:var(--green);font-weight:700;font-size:0.82rem">After</div><div style="color:var(--cream);font-size:1.2rem;font-weight:700">0.61</div></div>
+        <span style="color:var(--cream);font-size:1.3rem;font-weight:700">=</span>
+        <div style="background:var(--dark);border:2px solid var(--blue);border-radius:10px;padding:10px 14px;text-align:center"><div style="color:var(--blue);font-weight:700;font-size:0.82rem">Info Gain</div><div style="color:var(--cream);font-size:1.2rem;font-weight:700">0.386</div></div>
+      </div>
+      <p style="color:#ccc;line-height:1.6;font-size:0.9rem">The attribute with the <strong style="color:var(--blue)">highest gain</strong> wins. The algorithm computes this for every attribute at every node.</p>
+    </div>
+
+    <div style="background:var(--dark);border:1px solid #333;border-radius:12px;padding:16px">
+      <div style="text-align:center;color:var(--red);font-size:1.05rem;font-family:monospace;padding:8px 0">Entropy = − Σ pᵢ × log₂(pᵢ)</div>
+      <p style="color:var(--muted);font-size:0.85rem;line-height:1.6;margin-top:6px">For 14 switchers out of 30: −(14/30 × log₂(14/30)) − (16/30 × log₂(16/30)) = <strong style="color:var(--cream)">0.996</strong>. You don't need to memorize this — just know the algorithm uses it to pick the best split.</p>
+    </div>`;
+}
+
+function buildOverfitting() {
+  return `
+    <h2>⚠️ Overfitting — The #1 Risk</h2>
+    <p class="sub">A tree that keeps splitting will <strong style="color:var(--cream)">memorize</strong> training noise — great on training, <strong style="color:var(--red)">fails on new data</strong>.</p>
+    <div style="display:flex;gap:16px;margin-bottom:22px;flex-wrap:wrap">
+      ${[{t:'Good Fit (Pruned)',c:'var(--green)',tr:'85%',te:'82%',g:'3% ✓',d:'Small tree. Captures real patterns. Works on training AND new data.'},
+        {t:'Overfit (Unpruned)',c:'var(--red)',tr:'99%',te:'62%',g:'37% ⚠️',d:'Huge tree. Memorized quirks. Perfect on training, terrible on new.'}].map(x=>`
+        <div style="flex:1 1 260px;background:var(--card);border:1px solid ${x.c}44;border-radius:14px;padding:24px">
+          <div style="color:${x.c};font-weight:700;font-size:1rem;margin-bottom:8px">${x.t}</div>
+          <div style="color:var(--muted);font-size:0.86rem;line-height:1.6;margin-bottom:12px">${x.d}</div>
+          <div style="display:flex;gap:8px">${[['Train',x.tr],['Test',x.te],['Gap',x.g]].map(([l,v])=>`<div style="flex:1;background:var(--dark);border-radius:6px;padding:8px;text-align:center"><div style="color:var(--muted);font-size:0.72rem">${l}</div><div style="font-weight:700;font-size:1rem;color:${l==='Gap'?x.c:'var(--green)'}">${v}</div></div>`).join('')}</div>
+        </div>`).join('')}
+    </div>
+    <div class="card" style="border:1px solid rgba(124,92,191,0.27)">
+      <div style="font-family:'Playfair Display',serif;color:var(--purple);font-size:1.05rem;margin-bottom:12px">How to Fix Overfitting</div>
+      <div class="grid-2">
+        ${[['✂️','Pruning','Remove branches that don\'t improve test performance.','var(--green)'],['📈','More Data','More data = real patterns better represented.','var(--blue)'],['🎯','Feature Selection','Remove irrelevant attributes that add noise.','var(--orange)'],['🔄','Cross-Validation','Test on multiple held-out subsets.','var(--red)']].map(([i,n,d,c])=>`<div style="background:var(--dark);border-radius:10px;padding:12px"><div style="font-size:1rem;margin-bottom:4px">${i}</div><div style="color:${c};font-weight:700;font-size:0.88rem;margin-bottom:4px">${n}</div><div style="color:var(--muted);font-size:0.8rem;line-height:1.5">${d}</div></div>`).join('')}
+      </div>
+    </div>`;
+}
+
+function buildModelTypes() {
+  const rows = [['Classification Tree (J48)','var(--green)','Flowchart of yes/no questions','Interpretability, rules','Trees → J48'],['Logistic Regression','var(--purple)','S-curve equation → probability','Binary outcomes','Functions → Logistic'],['Random Forest','var(--orange)','Hundreds of trees voting','Max accuracy','Trees → RandomForest'],['Neural Network','var(--red)','Layers of neurons','Images, text','Functions → MLP']];
+  return `
+    <h2>Other Model Types</h2>
+    <p class="sub">How the main model families compare.</p>
+    <div style="overflow-x:auto">
+      <table><thead><tr>${['Model','How It Works','Best For','Weka'].map(h=>`<th>${h}</th>`).join('')}</tr></thead>
+      <tbody>${rows.map(([n,c,h,b,w])=>`<tr><td style="color:${c};font-weight:700">${n}</td><td style="color:#ccc">${h}</td><td style="color:var(--muted)">${b}</td><td style="color:var(--muted);font-family:monospace;font-size:0.8rem">${w}</td></tr>`).join('')}</tbody></table>
+    </div>
+    <div class="purple-box" style="margin-top:14px"><p style="color:#ccc;line-height:1.6;font-size:0.9rem"><strong style="color:var(--purple)">Key course point:</strong> With small data, logistic regression often wins. With large data, trees catch up. That's why your assignments compare J48 vs. Logistic at different fold sizes.</p></div>`;
+}
+
+function buildEvaluation() {
+  const evalTitles = ['Training vs Test Data','3 Weka Evaluation Methods','Cross-Validation Deep Dive','Detecting Overfitting','Metrics & Learning Curves'];
+  const evalDescs = [
+    // Tab 0: Training vs Test
+    `<div class="card" style="border:1px solid rgba(74,158,187,0.27)">
+      <div style="font-family:'Playfair Display',serif;color:var(--blue);font-size:1.1rem;margin-bottom:12px">Why Separate Training & Test Data?</div>
+      <div class="grid-2" style="margin-bottom:16px">
+        <div style="background:#1b3a4e;border:2px solid var(--blue);border-radius:12px;padding:16px;text-align:center">
+          <div style="font-size:1.8rem;margin-bottom:6px">📚</div>
+          <div style="color:var(--blue);font-weight:700;font-size:1rem;margin-bottom:6px">Training Data</div>
+          <div style="color:#ccc;font-size:0.88rem;line-height:1.6">The <strong>textbook</strong> the model studies from. It sees these examples AND their known outcomes. The algorithm uses this to discover patterns.</div>
+          <div style="margin-top:10px;background:var(--dark);border-radius:8px;padding:8px;color:var(--muted);font-size:0.8rem">Typically 70-80% of your data</div>
+        </div>
+        <div style="background:#4e3a1b;border:2px solid var(--orange);border-radius:12px;padding:16px;text-align:center">
+          <div style="font-size:1.8rem;margin-bottom:6px">📝</div>
+          <div style="color:var(--orange);font-weight:700;font-size:1rem;margin-bottom:6px">Test Data (Out-of-Sample)</div>
+          <div style="color:#ccc;font-size:0.88rem;line-height:1.6">The <strong>final exam</strong>. The model has NEVER seen these examples. You feed them in, get predictions, then check against actual outcomes.</div>
+          <div style="margin-top:10px;background:var(--dark);border-radius:8px;padding:8px;color:var(--muted);font-size:0.8rem">Typically 20-30% of your data</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:16px">
+        <div style="background:var(--dark);border:2px solid var(--blue);border-radius:10px;padding:10px 14px;text-align:center">
+          <div style="color:var(--blue);font-weight:700;font-size:0.82rem">Training Performance</div>
+          <div style="color:var(--cream);font-size:1.1rem;font-weight:700">How well it fits the data it learned from</div>
+          <div style="color:var(--muted);font-size:0.78rem">Almost always looks good — it studied this!</div>
+        </div>
+        <span style="color:var(--cream);font-size:1.3rem;font-weight:700">vs</span>
+        <div style="background:var(--dark);border:2px solid var(--orange);border-radius:10px;padding:10px 14px;text-align:center">
+          <div style="color:var(--orange);font-weight:700;font-size:0.82rem">Test/Generalization Performance</div>
+          <div style="color:var(--cream);font-size:1.1rem;font-weight:700">How well it predicts on NEW data</div>
+          <div style="color:var(--orange);font-size:0.78rem">This is what actually matters!</div>
+        </div>
+      </div>
+      <div class="dark-box">
+        <p style="color:#ccc;line-height:1.7;font-size:0.9rem"><strong style="color:var(--orange)">Key insight:</strong> Training performance is almost always better than test performance — and that's normal. The model was literally built to fit the training data. What truly matters is the <strong style="color:var(--orange)">generalization/test performance</strong> — that tells you how the model will perform on real, unseen customers in the future.</p>
+      </div>
+    </div>`,
+
+    // Tab 1: 3 Weka Methods
+    `<div class="card" style="border:1px solid rgba(124,92,191,0.27)">
+      <div style="font-family:'Playfair Display',serif;color:var(--purple);font-size:1.1rem;margin-bottom:12px">Three Evaluation Methods in Weka</div>
+      <p style="color:var(--muted);font-size:0.88rem;margin-bottom:16px">In your Weka assignments (Classify tab → Test options), you see three choices. They give very different results — and understanding why is critical.</p>
+      ${[
+        {n:'1. Use Training Set',c:'var(--red)',icon:'⚠️',weka:'Test option: Use training set',what:'Build the model on ALL data, then test it on that SAME data.',verdict:'Overly optimistic! The model already saw all the answers. Like grading a student on questions they practiced.',acc:'Highest (often 95-99%)',reliable:'Not reliable — hides overfitting'},
+        {n:'2. Percentage Split',c:'var(--blue)',icon:'✂️',weka:'Test option: Percentage split (e.g., 66% train)',what:'Randomly split data into training (e.g., 2/3) and test (1/3). Build model on training, evaluate on test.',verdict:'Better — a genuine held-out test. But results depend on the luck of which customers land in which set.',acc:'More realistic',reliable:'Somewhat reliable — one random split may be lucky or unlucky'},
+        {n:'3. Cross-Validation',c:'var(--green)',icon:'✅',weka:'Test option: Cross-validation (e.g., 10 folds)',what:'Split data into N folds. Rotate which fold is the test set. Average all N results.',verdict:'Most reliable! Averages out the luck factor. Every customer gets tested exactly once.',acc:'Most trustworthy estimate',reliable:'Very reliable — the gold standard'},
+      ].map(m => `
+        <div style="background:var(--dark);border:2px solid ${m.c};border-radius:12px;padding:16px;margin-bottom:12px">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+            <span style="font-size:1.3rem">${m.icon}</span>
+            <div style="color:${m.c};font-weight:700;font-size:1rem">${m.n}</div>
+          </div>
+          <div style="color:var(--muted);font-size:0.78rem;font-family:monospace;margin-bottom:8px">Weka: ${m.weka}</div>
+          <div style="color:#ccc;font-size:0.88rem;line-height:1.6;margin-bottom:8px"><strong>What it does:</strong> ${m.what}</div>
+          <div style="color:#ccc;font-size:0.88rem;line-height:1.6;margin-bottom:8px"><strong>Verdict:</strong> ${m.verdict}</div>
+          <div class="grid-2">
+            <div style="background:var(--card);border-radius:6px;padding:8px"><div style="color:var(--muted);font-size:0.72rem">Accuracy</div><div style="color:${m.c};font-weight:700;font-size:0.88rem">${m.acc}</div></div>
+            <div style="background:var(--card);border-radius:6px;padding:8px"><div style="color:var(--muted);font-size:0.72rem">Reliability</div><div style="color:${m.c};font-weight:700;font-size:0.88rem">${m.reliable}</div></div>
+          </div>
+        </div>
+      `).join('')}
+    </div>`,
+
+    // Tab 2: Cross-Validation Deep Dive
+    `<div class="card" style="border:1px solid rgba(78,187,138,0.27)">
+      <div style="font-family:'Playfair Display',serif;color:var(--green);font-size:1.1rem;margin-bottom:12px">N-Fold Cross-Validation — How It Works</div>
+      <p style="color:var(--muted);font-size:0.88rem;margin-bottom:16px">The most reliable evaluation method. Here's 3-fold CV visualized (your assignments often use 10-fold):</p>
+      <div style="margin-bottom:16px">
+        ${[
+          {fold:'Experiment 1',test:'Fold 1',train:'Fold 2 + Fold 3',perf:'67%',testColor:'var(--orange)',trainColor:'var(--blue)'},
+          {fold:'Experiment 2',test:'Fold 2',train:'Fold 1 + Fold 3',perf:'60%',testColor:'var(--orange)',trainColor:'var(--blue)'},
+          {fold:'Experiment 3',test:'Fold 3',train:'Fold 1 + Fold 2',perf:'81%',testColor:'var(--orange)',trainColor:'var(--blue)'},
+        ].map(e => `
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+            <div style="width:110px;color:var(--muted);font-size:0.82rem;font-weight:700;flex-shrink:0">${e.fold}</div>
+            <div style="display:flex;flex:1;gap:3px;height:32px">
+              <div style="flex:1;background:${e.test==='Fold 1'?'#4e3a1b':'#1b3a4e'};border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:0.72rem;color:${e.test==='Fold 1'?'var(--orange)':'var(--blue)'};font-weight:700">${e.test==='Fold 1'?'TEST':'TRAIN'}</div>
+              <div style="flex:1;background:${e.test==='Fold 2'?'#4e3a1b':'#1b3a4e'};border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:0.72rem;color:${e.test==='Fold 2'?'var(--orange)':'var(--blue)'};font-weight:700">${e.test==='Fold 2'?'TEST':'TRAIN'}</div>
+              <div style="flex:1;background:${e.test==='Fold 3'?'#4e3a1b':'#1b3a4e'};border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:0.72rem;color:${e.test==='Fold 3'?'var(--orange)':'var(--blue)'};font-weight:700">${e.test==='Fold 3'?'TEST':'TRAIN'}</div>
+            </div>
+            <div style="width:50px;text-align:right;color:var(--cream);font-weight:700;font-size:0.88rem">${e.perf}</div>
+          </div>
+        `).join('')}
+        <div style="display:flex;align-items:center;gap:8px;margin-top:12px;padding-top:12px;border-top:2px solid #333">
+          <div style="width:110px;color:var(--green);font-size:0.88rem;font-weight:700">Average</div>
+          <div style="flex:1;background:var(--dark);border-radius:4px;height:32px;display:flex;align-items:center;justify-content:center;font-size:0.82rem;color:var(--green);font-weight:700">All customers tested exactly once across 3 experiments</div>
+          <div style="width:50px;text-align:right;color:var(--green);font-weight:700;font-size:1rem">69.3%</div>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="dark-box">
+          <div style="color:var(--blue);font-weight:700;font-size:0.82rem;margin-bottom:4px">5-Fold CV</div>
+          <div style="color:var(--muted);font-size:0.82rem">Each fold = 20% of data. Test = 20%, Train = 80%</div>
+        </div>
+        <div class="dark-box">
+          <div style="color:var(--blue);font-weight:700;font-size:0.82rem;margin-bottom:4px">10-Fold CV</div>
+          <div style="color:var(--muted);font-size:0.82rem">Each fold = 10% of data. Test = 10%, Train = 90%</div>
+        </div>
+      </div>
+      <div class="dark-box" style="margin-top:12px">
+        <p style="color:#ccc;line-height:1.7;font-size:0.9rem"><strong style="color:var(--green)">Why it's the gold standard:</strong> Every single customer gets used for testing exactly once, and the results are averaged. This eliminates the "lucky split" problem of a single percentage split. The evaluation is reliable even when most data is used for training.</p>
+      </div>
+    </div>`,
+
+    // Tab 3: Detecting Overfitting
+    `<div class="card" style="border:1px solid rgba(232,93,117,0.27)">
+      <div style="font-family:'Playfair Display',serif;color:var(--red);font-size:1.1rem;margin-bottom:12px">How Training vs Test Reveals Overfitting</div>
+      <p style="color:var(--muted);font-size:0.88rem;margin-bottom:16px">Compare training accuracy to test accuracy. The gap between them = the degree of overfitting.</p>
+      <div style="display:flex;gap:16px;margin-bottom:16px;flex-wrap:wrap">
+        ${[
+          {t:'Healthy Model',c:'var(--green)',tr:'85%',te:'82%',gap:'3%',icon:'✅',desc:'Small gap. Model learned real patterns that generalize to new data.'},
+          {t:'Moderate Overfit',c:'var(--orange)',tr:'93%',te:'78%',gap:'15%',icon:'⚠️',desc:'Noticeable gap. Model captured some noise. Consider pruning or more data.'},
+          {t:'Severe Overfit',c:'var(--red)',tr:'99%',te:'62%',gap:'37%',icon:'🚨',desc:'Huge gap. Model memorized training quirks. Needs pruning, feature selection, or more data.'},
+        ].map(x => `
+          <div style="flex:1 1 200px;background:var(--dark);border:2px solid ${x.c};border-radius:12px;padding:14px;text-align:center">
+            <div style="font-size:1.3rem;margin-bottom:4px">${x.icon}</div>
+            <div style="color:${x.c};font-weight:700;margin-bottom:8px">${x.t}</div>
+            <div style="display:flex;gap:6px;margin-bottom:8px">
+              <div style="flex:1;background:var(--card);border-radius:6px;padding:6px"><div style="color:var(--muted);font-size:0.68rem">Train</div><div style="color:var(--green);font-weight:700">${x.tr}</div></div>
+              <div style="flex:1;background:var(--card);border-radius:6px;padding:6px"><div style="color:var(--muted);font-size:0.68rem">Test</div><div style="color:${x.c};font-weight:700">${x.te}</div></div>
+              <div style="flex:1;background:var(--card);border-radius:6px;padding:6px"><div style="color:var(--muted);font-size:0.68rem">Gap</div><div style="color:${x.c};font-weight:700">${x.gap}</div></div>
+            </div>
+            <div style="color:var(--muted);font-size:0.78rem;line-height:1.4">${x.desc}</div>
+          </div>
+        `).join('')}
+      </div>
+      <div class="dark-box">
+        <p style="color:#ccc;line-height:1.7;font-size:0.9rem"><strong style="color:var(--red)">In Weka:</strong> Compare "Use training set" accuracy vs. "Cross-validation" accuracy. If training set gives 99% but cross-validation gives 65%, you have severe overfitting. Some gap is always normal — training performance is almost always a bit better — but large gaps are a red flag.</p>
+      </div>
+    </div>`,
+
+    // Tab 4: Metrics & Learning Curves
+    `<div class="card" style="border:1px solid rgba(74,158,187,0.27)">
+      <div style="font-family:'Playfair Display',serif;color:var(--blue);font-size:1.1rem;margin-bottom:12px">Key Performance Metrics</div>
+      <div class="grid-auto" style="margin-bottom:16px">
+        ${[
+          ['Accuracy','% of ALL predictions that were correct. Simple but can mislead with imbalanced data (e.g., if 95% don\'t churn, always predicting "no churn" gives 95% accuracy!).','var(--blue)'],
+          ['Precision','Of those we PREDICTED as "Yes" — how many actually were? High precision = fewer false alarms. Important when targeting is costly.','var(--green)'],
+          ['Recall (Sensitivity)','Of ALL actual "Yes" cases — how many did we catch? High recall = fewer missed cases. Critical when missing a case is expensive (fraud, disease).','var(--orange)'],
+          ['Confusion Matrix','The 2×2 table: True Positives, True Negatives, False Positives, False Negatives. Foundation for ALL other metrics.','var(--red)'],
+          ['Lift Chart','Shows how much better the model is vs. random guessing when targeting the top-ranked customers. Key for marketing campaigns with limited budgets.','var(--cream)'],
+          ['Profit Chart','Shows cumulative profit for different campaign sizes. Accounts for both targeting costs and revenue from responders.','var(--purple)'],
+        ].map(([t,d,c]) => `<div class="mini-card"><div class="term" style="color:${c}">${t}</div><div class="def">${d}</div></div>`).join('')}
+      </div>
+    </div>
+    <div class="card" style="border:1px solid rgba(124,92,191,0.27)">
+      <div style="font-family:'Playfair Display',serif;color:var(--purple);font-size:1.1rem;margin-bottom:12px">Learning Curves: Training Set Size Matters</div>
+      <p style="color:var(--muted);font-size:0.88rem;margin-bottom:12px">Different models perform differently depending on how much training data you have. This is why your assignments compare J48 vs. Logistic at different fold sizes.</p>
+      <div class="grid-2" style="margin-bottom:12px">
+        <div style="background:var(--dark);border:2px solid var(--purple);border-radius:12px;padding:14px;text-align:center">
+          <div style="color:var(--purple);font-weight:700;margin-bottom:6px">Small Training Data</div>
+          <div style="color:#ccc;font-size:0.88rem;line-height:1.5">Logistic regression often wins. It's a simpler model with fewer parameters, so it doesn't need as many examples to learn stable patterns.</div>
+        </div>
+        <div style="background:var(--dark);border:2px solid var(--green);border-radius:12px;padding:14px;text-align:center">
+          <div style="color:var(--green);font-weight:700;margin-bottom:6px">Large Training Data</div>
+          <div style="color:#ccc;font-size:0.88rem;line-height:1.5">Classification trees catch up and can surpass logistic regression. More data lets the tree capture complex sub-group patterns without overfitting.</div>
+        </div>
+      </div>
+      <div class="dark-box">
+        <p style="color:#ccc;line-height:1.7;font-size:0.9rem"><strong style="color:var(--purple)">This is why cross-validation fold count matters:</strong> With 600-fold CV, each training set is only 599 examples (tiny). With 10-fold CV, training uses 90% of data (much bigger). The "best" model can change depending on training set size.</p>
+      </div>
+    </div>`,
+  ];
+
+  return `
+    <h2>Model Evaluation — Deep Dive</h2>
+    <p class="sub">How do we know if a model is good? Test it on data it has <strong style="color:var(--cream)">never seen</strong>. But HOW you test makes a huge difference.</p>
+    <div class="tab-row">${evalTitles.map((t,i) => `<button class="tab-btn ${i===0?'active':''}" style="${i===0?'border-color:var(--blue);color:var(--blue)':''}" onclick="switchTab(this,'eval',${i})">${t}</button>`).join('')}</div>
+    ${evalTitles.map((t,i) => `<div class="tab-content ${i===0?'active':''}" data-group="eval" data-idx="${i}">${evalDescs[i]}</div>`).join('')}`;
+}
+
+/* ═══════ TAB SWITCHING ═══════ */
+function switchTab(btn, group, idx) {
+  // Update buttons
+  btn.closest('.tab-row').querySelectorAll('.tab-btn').forEach(b => {
+    b.classList.remove('active');
+    b.style.borderColor = '#333';
+    b.style.color = '#888';
+  });
+  btn.classList.add('active');
+  // Color the active button based on group
+  const colors = { learn: 'var(--purple)', pvg: idx===0?'var(--blue)':'var(--orange)', induction: 'var(--green)', eval: ['var(--blue)','var(--purple)','var(--green)','var(--red)','var(--blue)'][idx] || 'var(--blue)' };
+  btn.style.borderColor = colors[group] || 'var(--purple)';
+  btn.style.color = colors[group] || 'var(--purple)';
+  // Show/hide content
+  document.querySelectorAll(`.tab-content[data-group="${group}"]`).forEach(el => el.classList.remove('active'));
+  document.querySelector(`.tab-content[data-group="${group}"][data-idx="${idx}"]`)?.classList.add('active');
+}
+
+function switchTreeExample(key, btn) {
+  btn.closest('.tab-row').querySelectorAll('.tab-btn').forEach(b => { b.classList.remove('active'); b.style.borderColor='#333'; b.style.color='#888'; });
+  btn.classList.add('active'); btn.style.borderColor='var(--orange)'; btn.style.color='var(--orange)';
+  const e = window._treeExamples[key];
+  document.getElementById('tree-example-output').innerHTML =
+    `<div class="flow-row"><div style="background:#2a2a3e;border-radius:8px;padding:7px 12px;color:var(--cream);font-weight:700;font-size:0.82rem">${e.name}</div>${e.steps.map(([n,a,c])=>`<span class="flow-arrow">→</span><div class="flow-chip" style="background:var(--dark);border-color:${c};color:${c}">${n} <span style="font-weight:400;font-size:0.72rem;color:var(--muted)">${a}</span></div>`).join('')}<span class="flow-arrow">→</span><div class="flow-leaf" style="background:${e.lbg};border-color:${e.lc};color:${e.lc}">${e.leaf}</div></div><div class="grid-2"><div style="background:var(--dark);border-radius:8px;padding:10px"><div style="color:var(--purple);font-weight:700;font-size:0.82rem;margin-bottom:4px">Probability</div><div style="color:#ccc;font-size:0.85rem">${e.prob}</div></div><div style="background:var(--dark);border-radius:8px;padding:10px"><div style="color:var(--red);font-weight:700;font-size:0.82rem;margin-bottom:4px">Business Rule</div><div style="color:#ccc;font-size:0.8rem;font-family:monospace">${e.rule}</div></div></div>`;
+}
+
+/* ═══════ ENTROPY SLIDER ═══════ */
+function updateEntropy(val) {
+  const p = val / 100;
+  const ent = (p === 0 || p === 1) ? 0 : -(p * Math.log2(p) + (1 - p) * Math.log2(1 - p));
+  document.getElementById('ent-pct').textContent = val + '%';
+  document.getElementById('ent-val').textContent = ent.toFixed(3);
+  document.getElementById('ent-bar').style.width = (ent * 100) + '%';
+  const color = ent > 0.8 ? '#ff7b7b' : ent > 0.4 ? '#bb8a4a' : '#7bff7b';
+  document.getElementById('ent-val').style.color = color;
+  document.getElementById('ent-verdict').style.color = color;
+  document.getElementById('ent-verdict').textContent = ent < 0.01 ? 'Perfectly Pure!' : ent < 0.4 ? 'Pretty Pure' : ent < 0.8 ? 'Mixed' : 'Very Impure!';
+}
+
+/* ═══════ BUILD ALL SECTIONS ═══════ */
+const builders = {
+  'big-picture': buildBigPicture,
+  'how-it-learns': buildHowItLearns,
+  'pred-vs-gen': buildPredVsGen,
+  'tree-deep-dive': buildTreeDeepDive,
+  'tree-induction': buildTreeInduction,
+  'entropy': buildEntropy,
+  'overfitting': buildOverfitting,
+  'model-types': buildModelTypes,
+  'evaluation': buildEvaluation,
+};
+
+function init() {
+  const content = document.getElementById('content');
+  content.innerHTML = SECTIONS.map(s =>
+    `<div class="section ${s.key === 'big-picture' ? 'active' : ''}" id="sec-${s.key}">${builders[s.key]()}</div>`
+  ).join('');
+  renderNav();
+}
+
+init();
+</script>
+</body>
+</html>
