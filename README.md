@@ -1,1 +1,0 @@
-# ai-ml-study-guide
